@@ -525,7 +525,7 @@ Each cell shows repeat 1 / repeat 2. Load is relative to each policy's own offli
 | server p95, all / ≤ 70 % / > 70 % | 48.7 / 42.5 / 58.1 | 187.0 / 187.0 / unstable | **22.8 / 9.1 / 43.3** |
 
 - **M/G/1:** predicts "unstable" (ρ ≥ 1) for 12 of the 20 runs. This is the self-regulating batching regime found in
-  Phase 2. Where it does predict, it is 2–3× too high.
+  Phase 2. In the 8 runs where it does predict, its client p95 is 1.3–5.9× too high (median 1.8×).
 - **M/M/1 at peak capacity:** too optimistic everywhere.
 - **The simulator is the only usable predictor:** within about 10 % up to 70 % load, and poor above 70 %.
 - **Unpinned data:** DES p95 MAPE is 50 %, against 23 % pinned. No model that assumes a fixed service time can predict
