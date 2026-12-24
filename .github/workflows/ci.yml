@@ -73,9 +73,10 @@ jobs:
           base=http://127.0.0.1:8000
           curl -fsS $base/health | tee /dev/stderr | grep -q '"status":"ok"'
           for i in $(seq 1 25); do
-            curl -fsS -X POST $base/infer -H 'content-type: application/json' -d '{"seq_len": 64}' > /dev/null &
+            curl -fsS -X POST "$base/infer" \
+              -H 'content-type: application/json' \
+              -d '{"seq_len": 64}' > /dev/null
           done
-          wait
           curl -fsS -X POST $base/predict -H 'content-type: application/json' \
             -d '{"arrival_rps": 300, "max_batch": 24, "max_wait_ms": 0, "sla_ms": 100}' | grep -q breach_probability
           curl -fsS -X POST $base/cost -H 'content-type: application/json' \
