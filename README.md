@@ -42,27 +42,33 @@ transfer to other hardware.
 
 ## Results at a glance
 
-| Result | Value | Label |
+| Area | Result | Label |
 |---|---|---|
-| Best batch size offline (CPU, 4 threads) | b = 24 → 623.6 req/s | MEASURED |
-| Same model inside the real HTTP server | 557.7 req/s at b = 24 (10.6 % lower) | MEASURED |
-| Hybrid-CPU effect (same batch, P-cores vs E-cores) | 37.1 ms vs 73.4 ms | MEASURED |
-| Simulator p95 error vs real server, load ≤ 70 % / > 70 % | 9.4 % / 43 % (optimistic near saturation) | MEASURED vs SIMULATED |
+| **Overload: adaptive controller** | 687 req/s offered against a measured server capacity of 558 req/s: 515 req/s completed within the 100 ms SLA, p95 of served requests 99.2 ms, 21.6 % rejected (estimated floor 18.8 %) | MEASURED |
+| **Overload: fixed batching** | Same load, batch 8 / 5 ms wait: 10.85 req/s completed within the SLA, p95 4.04 s, 98.4 % of requests missed the SLA. Two greedy baselines collapsed the same way (98–99 %) but failed the send-lag validity gate | MEASURED |
+| Best batch size, offline profile | b = 24 → 623.6 req/s (CPU, 4 threads) | MEASURED |
+| Same batch inside the HTTP server | 557.7 req/s, 10.6 % below the offline profile | MEASURED |
+| Hybrid CPU (b = 24, median batch time) | 37.1 ms on P-cores vs 73.4 ms on E-cores | MEASURED |
+| Simulator vs real server (client p95 MAPE, 20 pinned runs) | 9.4 % over 12 runs at ≤ 70 % of offline capacity; 43.3 % over 8 runs above it | MEASURED vs SIMULATED |
 | Textbook M/G/1 formula on the same runs | reports "unstable" for 12 of 20 runs | MEASURED vs analytical |
-| Overload at 110 % of capacity: adaptive controller | 515 req/s served within SLA; p95 99.2 ms; 21.6 % rejected (minimum possible 18.8 %) | MEASURED |
-| Overload at 110 %: fixed and greedy batching | 5–13 req/s within SLA; p95 ≈ 4 s; 98–99 % of requests violate the SLA (2 of these 3 runs fail the load generator's send-lag gate; the collapse is not in doubt) | MEASURED |
-| SLA-breach predictor (logistic regression with physics features) | mean held-out AP 0.992 vs 0.948 for the best threshold rule | SIMULATED labels |
-| 20,000 req/s at a 100 ms SLA | 48 replicas on 24 AWS c7i.4xlarge: $12,509 / month | ESTIMATED |
-| Batching vs no batching (same SLA and prices) | 35.1 % lower monthly cost | ESTIMATED |
-| Best config vs the original b = 32 / 10 ms design | 0 % at SLA 100 ms, 20.6 % at SLA 50 ms | ESTIMATED |
+| SLA-breach predictor (logistic regression, physics features) | mean held-out AP 0.992 vs 0.948 for the best threshold rule; optimistic, because held-out sets were used for model selection | SIMULATED |
+| 20,000 req/s at a 100 ms SLA | b = 24, no added wait: 48 replicas on 24 AWS c7i.4xlarge, $12,509 / month | ESTIMATED (capacity SIMULATED) |
+| Batching vs no batching | 35.1 % lower monthly cost at SLA 100 and 200 ms; 29 % at 50 ms | ESTIMATED |
+| Best configuration vs the original b = 32 / 10 ms design | no saving at SLA 100 and 200 ms; 20.6 % at 50 ms | ESTIMATED |
 
-**Known failures, all reported rather than hidden:**
+**Known failures and limits, all reported rather than hidden:**
 
-- **Bursty traffic:** the controller's p95 was 107.9 ms, above its 100 ms SLA.
-- **Slowed host:** it rejected 56.7 % of requests where 29.9 % would have sufficed.
-- **Near saturation:** the simulator underestimates p95 by up to about 1.6×.
+- **Bursty traffic (MEASURED):** the controller's p95 was 107.9 ms, above its 100 ms SLA.
+- **Slowed host (MEASURED):** during an injected 1.6× slowdown, the controller rejected 56.7 % of requests against an
+  estimated floor of 29.9 %.
+- **Thin margin (MEASURED):** at 687 req/s offered, p95 was 99.2 ms against the 100 ms SLA, in a single 20 s run.
+- **Simulator near and above capacity (MEASURED vs SIMULATED):** it underestimated p95 by up to 1.6× in runs below the
+  server's measured capacity. In the two batch-24 runs offered 95 % of offline capacity (above the 558 req/s measured
+  capacity), the real p95 was 14–16× the prediction; MAPE never exceeds 100 % for an underestimate, so the 43.3 %
+  figure understates this.
 
-The cost estimates come from a laptop, not a cloud machine.
+Cost estimates use simulated capacity from a laptop CPU, not a cloud machine, plus assumptions: 2 replicas per host,
+a 10 % contention derate, and AWS us-east-1 on-demand prices retrieved 2026-12-19.
 
 ![Real-server load sweep](docs/figures/serving_sweep_cpu.png)
 
@@ -74,9 +80,11 @@ The cost estimates come from a laptop, not a cloud machine.
   per-batch failure isolation, and handling of cancelled requests.
 - **Adaptive admission controller.** Predicts each new request's latency from queue depth and an online slowdown
   estimate (EWMA of measured ÷ profiled execution time), then admits it or returns 503.
-- **Validated simulator.** A discrete-event simulator that agrees with the real server to within 9.4 % p95 at
-  ≤ 70 % load. It is less accurate near saturation, and that error is fed into the cost model as a measured guard
-  factor.
+- **Simulator checked against the real server.** A discrete-event simulator whose client p95 error (MAPE) is 9.4 %
+  over 12 pinned runs at ≤ 70 % of offline-profiled capacity and 43.3 % over 8 runs above it. Below the server's
+  measured capacity it underestimates p95 by up to 1.6×. In the two batch-24 runs offered 95 % of offline capacity,
+  which exceeds the measured 558 req/s in-server capacity, the real p95 was 14–16× its prediction. The cost model's
+  measured guard factor (up to 1.58×) is calibrated on runs with measured p95 below 1 s, which excludes those two runs.
 - **Honest load testing.** Open- and closed-loop load generator that corrects for coordinated omission, gates every
   run on its own send lag, and drains the queue between runs. It found and fixed three methodology bugs in its own
   first version: backlog carry-over, late completions counted as throughput, and hybrid-CPU non-stationarity.
@@ -165,9 +173,10 @@ flowchart TB
   `docs/figures/batch_curve_cpu.png`).
 - **Adaptive admission controller.** A request that would wait behind d others is predicted to finish in
   `slowdown × (⌈(d+1)/24⌉ + 1) × E[S(24)]`. It is admitted only if that is within the SLA.
-- **Queueing theory and simulation.** A batch M/G/1 model gives quick estimates. A discrete-event simulator, sampling
-  real measured service times, handles the cases where the formula breaks down. Both were validated against the real
-  server.
+- **Queueing theory and simulation.** A batch M/G/1 model gives quick estimates, but on the 20 real-server validation
+  runs it reported "unstable" for 12; in the other 8 its p95 was 1.3–5.9× too high (median 1.8×). A discrete-event
+  simulator, sampling real measured service times, handles the cases where the formula breaks down; it is the model
+  checked against the real server (see "Results at a glance" for its error and its limits above capacity).
 - **ML prediction.** A classifier predicts from a configuration (arrival rate, batch size, wait, SLA) whether it
   would breach its SLA:
   - 800 simulated configurations;
