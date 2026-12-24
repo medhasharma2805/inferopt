@@ -101,31 +101,47 @@ The cost estimates come from a laptop, not a cloud machine.
 
 ```mermaid
 flowchart LR
-    C[Clients] -->|POST /infer| API[FastAPI app]
-    API --> ADM{Admission control<br/>predicted latency <= SLA?}
-    ADM -- no --> R503[503 rejected]
-    ADM -- yes --> Q[(Bounded queue)]
-    Q --> W[Batch worker<br/>max_batch / max_wait]
-    W --> M[TransformerEncoder<br/>PyTorch CPU]
-    M -->|results via futures| API
-    W -->|measured exec time| CTRL[Adaptive controller<br/>EWMA slowdown]
-    CTRL --> ADM
-    API -->|/metrics| P[Prometheus] --> G[Grafana]
-    subgraph Planning [Planning endpoints]
-      PRED[/predict<br/>SLA-breach model/]
-      REC[/recommend/]
-      COST[/cost<br/>capacity + cloud cost/]
+    C["Client"]
+
+    subgraph SRV["FastAPI server (inferopt/serving)"]
+        H["POST /infer handler"]
+        ADM{"Admit?<br/>queue below max_queue<br/>and controller predicts<br/>latency within SLA"}
+        Q[("Request queue<br/>(asyncio futures)")]
+        B["Dynamic batcher<br/>takes up to max_batch,<br/>waits up to max_wait"]
+        M["PyTorch CPU model<br/>Transformer encoder classifier<br/>(thread executor)"]
+        CTRL["Adaptive controller<br/>batch 24, wait 0 ms<br/>EWMA slowdown estimate"]
+        MET["Prometheus metrics<br/>GET /metrics"]
     end
-    API --- Planning
-    PROF[(MEASURED service<br/>time profile)] --> CTRL
-    PROF --> SIM[Discrete-event simulator] --> COST
+
+    P["Prometheus<br/>(scrapes every 5 s)"]
+    G["Grafana dashboard"]
+
+    C -->|"POST /infer"| H --> ADM
+    ADM -->|"no"| R503["HTTP 503<br/>request shed"]
+    R503 --> C
+    ADM -->|"yes"| Q --> B
+    B -->|"one forward pass per batch"| M
+    M -->|"exec_ms"| B
+    B -->|"result via future"| H
+    H -->|"200 + timings<br/>(500 if the batch fails)"| C
+
+    CTRL -.->|"admit(queue depth)"| ADM
+    CTRL -.->|"batch size, wait"| B
+    B -.->|"observed exec time"| CTRL
+
+    H -.->|"ok / rejected counts"| MET
+    B -.->|"latency, batch size"| MET
+    P -->|"scrapes"| MET
+    G -->|"queries"| P
 ```
 
 **Request lifecycle:**
 
-1. `POST /infer` reaches the controller, which predicts this request's latency from the current queue depth.
-2. If the prediction exceeds the SLA, the server returns **503** immediately. Rejecting early is cheaper than
-   serving late.
+1. `POST /infer` reaches admission control. The request is admitted only if the queue is below `max_queue` and the
+   adaptive controller, predicting this request's latency from the current queue depth, expects it to finish within
+   the SLA.
+2. If either admission check fails (queue limit or predicted SLA violation), the server returns **503** immediately.
+   Rejecting early is cheaper than serving late.
 3. Otherwise the request waits in the queue. The worker takes up to `max_batch` requests, or whatever has arrived
    after `max_wait`.
 4. The batch runs as one forward pass. Each request receives its own result with timing fields: `queue_wait_ms`,
