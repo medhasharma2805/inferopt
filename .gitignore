@@ -1,0 +1,40 @@
+# Environments and secrets
+venv/
+.venv/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Experiment tracking (local only)
+mlflow.db
+mlruns/
+!legacy/mlruns/
+
+# Legacy generated charts
+legacy/outputs/
+
+# Editors / OS
+.vscode/
+.idea/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Docker
+*.tar
+
+# Phase 7: local run output, logs, secrets variants, coverage
+.runs/
+*.log
+.env.*
+!.env.example
+.coverage
+htmlcov/
+.claude/

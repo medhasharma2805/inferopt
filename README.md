@@ -1,0 +1,307 @@
+# InferOpt — Adaptive ML Inference Serving and Performance Optimization
+
+**A FastAPI inference server that batches requests dynamically and sheds load to keep latency inside an SLA. It is
+backed by measured benchmarks, a queueing simulator validated against the real server, and a cost model built on
+public cloud prices.**
+
+Every number below is labelled:
+
+- **MEASURED**: timed on real hardware (a laptop CPU);
+- **SIMULATED**: a discrete-event simulation driven by measured service times;
+- **ESTIMATED**: arithmetic on simulated capacity and public list prices.
+
+## Why this project
+
+Serving a model one request at a time wastes hardware; batching many requests together is faster per request but
+makes each one wait. Under heavy load, a server that accepts everything builds a queue until *every* request is
+late. InferOpt answers three engineering questions with measurements instead of assumptions:
+
+1. **How big should a batch be, and how long should the server wait to fill it?** Answered by profiling the model.
+2. **What happens when traffic exceeds capacity?** An adaptive admission controller rejects a small share of
+   requests early, so the rest stay inside the SLA.
+3. **How many machines would a given traffic level need, and what would they cost?** Answered by a simulator
+   calibrated against the real server, plus public cloud prices.
+
+## Results at a glance
+
+| Result | Value | Label |
+|---|---|---|
+| Best batch size offline (CPU, 4 threads) | b = 24 → 623.6 req/s | MEASURED |
+| Same model inside the real HTTP server | 557.7 req/s at b = 24 (10.6 % lower) | MEASURED |
+| Hybrid-CPU effect (same batch, P-cores vs E-cores) | 37.1 ms vs 73.4 ms | MEASURED |
+| Simulator p95 error vs real server, load ≤ 70 % / > 70 % | 9.4 % / 43 % (optimistic near saturation) | MEASURED vs SIMULATED |
+| Textbook M/G/1 formula on the same runs | reports "unstable" for 12 of 20 runs | MEASURED vs analytical |
+| Overload at 110 % of capacity: adaptive controller | 515 req/s served within SLA; p95 99.2 ms; 21.6 % rejected (minimum possible 18.8 %) | MEASURED |
+| Overload at 110 %: fixed and greedy batching | 5–13 req/s within SLA; p95 ≈ 4 s; 98–99 % of requests violate the SLA (2 of these 3 runs fail the load generator's send-lag gate; the collapse is not in doubt) | MEASURED |
+| SLA-breach predictor (logistic regression with physics features) | mean held-out AP 0.992 vs 0.948 for the best threshold rule | SIMULATED labels |
+| 20,000 req/s at a 100 ms SLA | 48 replicas on 24 AWS c7i.4xlarge: $12,509 / month | ESTIMATED |
+| Batching vs no batching (same SLA and prices) | 35.1 % lower monthly cost | ESTIMATED |
+| Best config vs the original b = 32 / 10 ms design | 0 % at SLA 100 ms, 20.6 % at SLA 50 ms | ESTIMATED |
+
+**Known failures, all reported rather than hidden:**
+
+- **Bursty traffic:** the controller's p95 was 107.9 ms, above its 100 ms SLA.
+- **Slowed host:** it rejected 56.7 % of requests where 29.9 % would have sufficed.
+- **Near saturation:** the simulator underestimates p95 by up to about 1.6×.
+
+The cost estimates come from a laptop, not a cloud machine.
+
+![Real-server load sweep](docs/figures/serving_sweep_cpu.png)
+
+## Key engineering contributions
+
+- **Measured profiling.** Benchmark with warm-up, host gates, CPU pinning and bootstrap CIs; roofline analysis
+  (compute-bound for b ≥ 2).
+- **Dynamic batcher.** An asyncio queue with a single worker, `max_batch` / `max_wait` policies, bounded queue,
+  per-batch failure isolation, and handling of cancelled requests.
+- **Adaptive admission controller.** Predicts each new request's latency from queue depth and an online slowdown
+  estimate (EWMA of measured ÷ profiled execution time), then admits it or returns 503.
+- **Validated simulator.** A discrete-event simulator that agrees with the real server to within 9.4 % p95 at
+  ≤ 70 % load. It is less accurate near saturation, and that error is fed into the cost model as a measured guard
+  factor.
+- **Honest load testing.** Open- and closed-loop load generator that corrects for coordinated omission, gates every
+  run on its own send lag, and drains the queue between runs. It found and fixed three methodology bugs in its own
+  first version: backlog carry-over, late completions counted as throughput, and hybrid-CPU non-stationarity.
+- **Cost optimiser.** SLA-safe capacity per replica (by bisection, with stability checks), sizing, a Pareto
+  frontier, three recommendations, a sensitivity analysis, and a `/cost` API, all on verified public prices.
+- **Production packaging.** Docker (CPU-only PyTorch, non-root user, HEALTHCHECK), Prometheus metrics, a provisioned
+  Grafana dashboard, and GitHub Actions CI with a container smoke test.
+
+## Technology stack
+
+| Area | Tools |
+|---|---|
+| Serving | Python 3.13, FastAPI, Uvicorn (httptools), asyncio |
+| Model and profiling | PyTorch 2.16 (CPU-only build), psutil |
+| Modelling | NumPy, pandas, SciPy; custom discrete-event simulator; M/G/1 queueing |
+| Machine learning | scikit-learn (logistic regression, HistGradientBoosting), MLflow (optional tracking) |
+| Load testing | aiohttp open- and closed-loop load generator |
+| Observability | prometheus-client, Prometheus, Grafana; structured JSON logs |
+| Delivery | Docker, Docker Compose, GitHub Actions, Ruff, pytest |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    C[Clients] -->|POST /infer| API[FastAPI app]
+    API --> ADM{Admission control<br/>predicted latency <= SLA?}
+    ADM -- no --> R503[503 rejected]
+    ADM -- yes --> Q[(Bounded queue)]
+    Q --> W[Batch worker<br/>max_batch / max_wait]
+    W --> M[TransformerEncoder<br/>PyTorch CPU]
+    M -->|results via futures| API
+    W -->|measured exec time| CTRL[Adaptive controller<br/>EWMA slowdown]
+    CTRL --> ADM
+    API -->|/metrics| P[Prometheus] --> G[Grafana]
+    subgraph Planning [Planning endpoints]
+      PRED[/predict<br/>SLA-breach model/]
+      REC[/recommend/]
+      COST[/cost<br/>capacity + cloud cost/]
+    end
+    API --- Planning
+    PROF[(MEASURED service<br/>time profile)] --> CTRL
+    PROF --> SIM[Discrete-event simulator] --> COST
+```
+
+**Request lifecycle:**
+
+1. `POST /infer` reaches the controller, which predicts this request's latency from the current queue depth.
+2. If the prediction exceeds the SLA, the server returns **503** immediately. Rejecting early is cheaper than
+   serving late.
+3. Otherwise the request waits in the queue. The worker takes up to `max_batch` requests, or whatever has arrived
+   after `max_wait`.
+4. The batch runs as one forward pass. Each request receives its own result with timing fields: `queue_wait_ms`,
+   `exec_ms`, `total_ms`, `batch_size`.
+5. The measured execution time updates the controller's slowdown estimate, and the latency, batch size and outcome
+   are exported to Prometheus.
+
+## How it works (short version)
+
+- **Dynamic batching.** On this CPU a batch of 24 takes 38.5 ms offline, against 3.2 ms for a batch of 1, so one
+  request costs 1.6 ms instead of 3.2 ms. Beyond b = 32, throughput falls again (MEASURED; see
+  `docs/figures/batch_curve_cpu.png`).
+- **Adaptive admission controller.** A request that would wait behind d others is predicted to finish in
+  `slowdown × (⌈(d+1)/24⌉ + 1) × E[S(24)]`. It is admitted only if that is within the SLA.
+- **Queueing theory and simulation.** A batch M/G/1 model gives quick estimates. A discrete-event simulator, sampling
+  real measured service times, handles the cases where the formula breaks down. Both were validated against the real
+  server.
+- **ML prediction.** A classifier predicts from a configuration (arrival rate, batch size, wait, SLA) whether it
+  would breach its SLA:
+  - 800 simulated configurations;
+  - repeated stratified cross-validation plus three held-out "unseen" splits;
+  - a model-selection rule fixed in advance.
+
+  Physics features (utilisation, analytical p95) are what let it generalise to unseen high load. It is advisory
+  only.
+- **Cost optimisation.** It finds the highest arrival rate a replica can take while meeting the SLA. The test is the
+  simulated p95, corrected by the measured simulator error, with utilisation at most 0.85, stable, and with no
+  rejections. It then sizes replicas and hosts for the demand and prices them.
+
+The maths and every assumption: **[docs/TECHNICAL.md](docs/TECHNICAL.md)**. The full lab notebook, including
+failures: **[docs/PROGRESS.md](docs/PROGRESS.md)**.
+
+## Real-server benchmarking (MEASURED)
+
+Pinned to the laptop's P-cores, with the load generator on the E-cores. 30 of 30 runs passed the validity gates.
+
+| Policy | 30 % load | 50 % | 70 % | 85 % | 95 % |
+|---|---|---|---|---|---|
+| fixed b = 24, no wait: p95 (two repeats) | 11.7 / 11.0 ms | 18.6 / 17.7 | 51.6 / 47.5 | 116.6 / 104.5 | 1582 / 1669 (overloaded) |
+| fixed b = 8, 5 ms wait: p95 | 16.9 / 15.5 ms | 20.4 / 19.8 | 29.6 / 29.0 | 61.2 / 36.2 | 75.7 / 66.1 |
+
+Load is relative to the *offline* capacity of each policy, which is why b = 24 is already overloaded at "95 %".
+
+![Controller comparison on identical traces](docs/figures/serving_controller_cpu.png)
+
+## Cost optimisation (ESTIMATED)
+
+Scenario: 20,000 req/s, all within the SLA. Prices are AWS c7i.4xlarge in us-east-1, Linux on-demand, $0.714/h,
+retrieved 2026-12-19 (`configs/pricing.json`). Two replicas per host, assuming a 10 % throughput loss per co-hosted
+replica.
+
+| SLA | Cost-optimised | Balanced | Latency-optimised | No batching | Original b = 32 / 10 ms |
+|---|---|---|---|---|---|
+| 100 ms | b = 24: 24 hosts, **$12,509 / mo** | b = 2: 30 hosts, $15,637 | b = 2 | 37 hosts, $19,285 | 24 hosts, $12,509 |
+| 50 ms | b = 16: 27 hosts, $14,073 | b = 16 | b = 2: 30 hosts, $15,637 | 38 hosts, $19,806 | 34 hosts, $17,721 |
+
+- **Hardware is the biggest unknown.** With service times 2× slower, the cheapest plan rises to $26,582 / month.
+- **Alternative provider:** Azure F16s v2 gives $11,861.
+- **Packing two replicas per host saves nothing** at linear per-vCPU prices; it only adds contention risk.
+- **Not claimed:** actual cloud throughput, actual spend, or guaranteed savings.
+
+![Cost vs latency](docs/figures/cost_pareto_cpu.png)
+
+## Monitoring
+
+`docker compose up` starts the server, Prometheus and a provisioned Grafana dashboard (`InferOpt - inference
+serving`). Its panels show:
+
+- throughput and goodput;
+- p50 / p95 / p99 latency against the SLA;
+- queue depth and batch size;
+- rejection and SLA-violation rate;
+- queue wait and execution time;
+- controller state (knee, slowdown);
+- CPU and memory;
+- input drift (PSI).
+
+The Grafana password comes from `.env` and the stack refuses to start without it. All ports bind to 127.0.0.1.
+
+## API
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/health` | liveness and configuration |
+| POST | `/infer` | `{"seq_len": 64}` → result with `queue_wait_ms`, `exec_ms`, `total_ms`, `batch_size`; 503 when shed |
+| GET | `/stats` | queue, counts, recent p50/p95, controller state |
+| GET | `/metrics` | Prometheus exposition |
+| POST | `/predict` | SLA-breach probability for a configuration (advisory) |
+| POST | `/recommend` | best batching policy for an SLA and arrival rate, plus cost picks |
+| POST | `/cost` | replicas, hosts and monthly cost for demand and SLA, with baselines and assumptions |
+| GET | `/drift`, `/report` | input drift; plain-language status report |
+
+```bash
+curl -s -X POST http://127.0.0.1:8000/infer -H 'content-type: application/json' -d '{"seq_len": 64}'
+curl -s -X POST http://127.0.0.1:8000/cost  -H 'content-type: application/json' -d '{"demand_rps": 20000, "sla_ms": 100}'
+```
+
+Interactive docs: `http://127.0.0.1:8000/docs`.
+
+## Installation and quick start
+
+Requires Python 3.11+ (developed on 3.13).
+
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install -r requirements-dev.txt
+pip install -r requirements-torch.txt   # optional: real model backend (CPU-only PyTorch)
+uvicorn inferopt.serving.app:app --host 127.0.0.1 --port 8000
+```
+
+Without PyTorch the server runs a deterministic **fake** backend (`INFEROPT_BACKEND=fake`, the default). Use
+`INFEROPT_BACKEND=torch` for the real model, and `INFEROPT_POLICY=fixed:24:0` or `adaptive:100` to choose the
+batching policy.
+
+## Docker
+
+```bash
+docker build -t inferopt .                                    # CPU-only PyTorch image
+docker run --rm -p 127.0.0.1:8000:8000 -e INFEROPT_BACKEND=torch inferopt
+cp .env.example .env    # set GRAFANA_ADMIN_PASSWORD, then:
+docker compose up --build -d   # API :8000, Prometheus :9090, Grafana :3000 (all on 127.0.0.1)
+```
+
+The image runs as a non-root user, has a HEALTHCHECK, and contains only the package and the runtime artifacts it
+needs (`.dockerignore` is an allowlist).
+
+**Verification status:** the image and the Compose stack have not been built on the development machine. The CI
+`docker` job builds the image and smoke-tests it (health check, 25 inferences, `/predict`, `/cost`, Prometheus
+metrics) when the workflow is triggered. The Grafana dashboard is provisioned from `monitoring/` but has not yet been run.
+
+## Testing
+
+```bash
+ruff check . && ruff format --check .
+pytest -q          # 76 tests; PyTorch-dependent tests skip automatically when torch is absent
+```
+
+CI (`.github/workflows/ci.yml`) runs:
+
+- lint, format and tests without PyTorch;
+- YAML and dashboard validation;
+- a Docker build;
+- a container smoke test: health, 25 concurrent inferences, `/predict`, `/cost` and Prometheus metrics.
+
+## Reproducibility
+
+```bash
+python -m experiments.run_all --dry-run     # show the plan
+python -m experiments.run_all               # reuse MEASURED data; regenerate SIMULATED/ESTIMATED artifacts + figures
+python -m experiments.run_all --measure --overwrite-measured   # re-measure on your hardware (backs up first)
+```
+
+- All simulations are seeded.
+- `run_all` reports for every output whether it is **unchanged** (reproduced byte-for-byte), changed, or new.
+- It refuses to overwrite validated measurements unless you ask explicitly.
+- Measured numbers depend on hardware; re-measuring on another machine produces *its* numbers, not these.
+
+## Repository structure
+
+```
+inferopt/            package: serving/ (app, batcher, policies, metrics), physics/ (service model, queueing,
+                     roofline), simulation/, ml/, cost/ (capacity, model, planner), profiling/, backends/, api/
+experiments/         benchmark drivers, load generator, load sweep, validation, controller and cost studies,
+                     figures, run_all, publication_copy
+tests/               76 pytest tests (no GPU, PyTorch optional)
+data/measured/       MEASURED artifacts (+ raw/ per-request logs)
+data/simulated/      SIMULATED artifacts
+data/estimated/      ESTIMATED cost outputs + raw pricing responses
+artifacts/           trained predictor, capacity and cost tables used by the API
+configs/pricing.json public prices with sources and retrieval date
+monitoring/          Prometheus config, Grafana provisioning and dashboard
+docs/                TECHNICAL.md, PROGRESS.md, INTERVIEW_GUIDE.md, figures/
+```
+
+## Limitations
+
+- **One laptop CPU (i5-12500H)**, pinned to its P-cores. Absolute numbers do not transfer to other hardware;
+  Phase 5 showed that the same batch runs 2× slower on this chip's E-cores.
+- **Fixed-length requests.** Mixed lengths roughly doubled batch cost in Phase 5, because of padding.
+- **Client and server on one machine.** No real network.
+- **The simulator is optimistic near saturation.** The cost model corrects for this with a guard factor fitted on
+  only 8 runs, so its cross-check is in-sample.
+- **ML labels are simulated, not measured.** The predictor is advisory.
+- **The controller has two measured failure cases** (bursty traffic, a slowed host); a candidate fix failed its
+  pre-registered test.
+- **Costs are list-price estimates**, provisioned 24×7 with no autoscaling or discounts. Contention between
+  co-hosted replicas is assumed.
+
+## Future improvements
+
+- A per-batch-size slowdown estimate in the controller, to address both measured failure cases.
+- Cancelling abandoned requests server-side (an HTTP disconnect does not cancel the handler today).
+- Length-bucketed batching for mixed sequence lengths.
+- Measurements on real cloud instances to replace the laptop-to-cloud assumption; autoscaling and spot pricing in
+  the cost model.
+- Two-class priority scheduling (EDF) for mixed SLAs.

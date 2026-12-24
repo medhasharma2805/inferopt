@@ -1,0 +1,80 @@
+{
+  "_comment": "Public on-demand list prices, retrieved 2026-12-19 from the providers' own price data (no account, no paid API). Edit or override (INFEROPT_PRICING env var, or hourly_price_usd on /cost) to re-price; status 'pending' marks a price that has not been verified.",
+  "currency": "USD",
+  "billing": {
+    "hours_per_month": 730,
+    "hours_per_year": 8760,
+    "model": "on-demand, Linux, per-hour list price, billed for every provisioned hour (24x7, no autoscaling)",
+    "excluded": [
+      "reserved instances, savings plans, spot / low-priority discounts",
+      "storage (EBS / managed disks), network egress, load balancer, NAT, monitoring, support plans, taxes"
+    ]
+  },
+  "default_instance": "aws_c7i_4xlarge",
+  "instances": {
+    "aws_c7i_4xlarge": {
+      "provider": "AWS",
+      "instance_type": "c7i.4xlarge",
+      "region": "us-east-1 (US East, N. Virginia)",
+      "vcpu": 16,
+      "memory_gib": 32,
+      "hourly_usd": 0.714,
+      "os": "Linux",
+      "replicas_per_host_default": 2,
+      "status": "verified",
+      "retrieved": "2026-12-19",
+      "source_url": "https://aws.amazon.com/ec2/pricing/on-demand/",
+      "data_url": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20East%20(N.%20Virginia)/Linux/index.json",
+      "evidence": "data/estimated/pricing_raw/aws_ec2_ondemand_us-east-1_linux.json.gz (sha256 5cc87612e326b3e206783d8fd2a77a3f3037cde2da8495cb5427415f047de0b5; file manifest publication date 2026-12-19T00:55:51Z; rateCode MDCEERAZ4UHT28VS.JRTCKXETXF.6YS6EN2CT7)",
+      "spec_source": "vCPU and memory fields of the same AWS price record"
+    },
+    "aws_c7i_2xlarge": {
+      "provider": "AWS",
+      "instance_type": "c7i.2xlarge",
+      "region": "us-east-1 (US East, N. Virginia)",
+      "vcpu": 8,
+      "memory_gib": 16,
+      "hourly_usd": 0.357,
+      "os": "Linux",
+      "replicas_per_host_default": 1,
+      "status": "verified",
+      "retrieved": "2026-12-19",
+      "source_url": "https://aws.amazon.com/ec2/pricing/on-demand/",
+      "data_url": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20East%20(N.%20Virginia)/Linux/index.json",
+      "evidence": "data/estimated/pricing_raw/aws_ec2_ondemand_us-east-1_linux.json.gz (sha256 5cc87612e326b3e206783d8fd2a77a3f3037cde2da8495cb5427415f047de0b5; rateCode D23DFG4YVGYMSX7G.JRTCKXETXF.6YS6EN2CT7)",
+      "spec_source": "vCPU and memory fields of the same AWS price record"
+    },
+    "azure_f16s_v2": {
+      "provider": "Azure",
+      "instance_type": "Standard_F16s_v2",
+      "region": "eastus (East US)",
+      "vcpu": 16,
+      "memory_gib": 32,
+      "hourly_usd": 0.677,
+      "os": "Linux",
+      "replicas_per_host_default": 2,
+      "status": "verified",
+      "retrieved": "2026-12-19",
+      "source_url": "https://azure.microsoft.com/pricing/details/virtual-machines/linux/",
+      "data_url": "https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&$filter=armRegionName eq 'eastus' and armSkuName eq 'Standard_F16s_v2' and priceType eq 'Consumption'",
+      "evidence": "data/estimated/pricing_raw/azure_Standard_F16s_v2.json (sha256 367aaa78cdce268261a833808d32fec05c6cd242f52ccd4ffb6f249e37f0b44e; productName 'Virtual Machines FSv2 Series', skuName 'F16s v2', effectiveStartDate 2025-10-01)",
+      "spec_source": "Microsoft Learn, Fsv2-series sizes (https://learn.microsoft.com/azure/virtual-machines/sizes/compute-optimized/fsv2-series); vCPU/RAM not re-fetched in this session"
+    },
+    "azure_f8s_v2": {
+      "provider": "Azure",
+      "instance_type": "Standard_F8s_v2",
+      "region": "eastus (East US)",
+      "vcpu": 8,
+      "memory_gib": 16,
+      "hourly_usd": 0.338,
+      "os": "Linux",
+      "replicas_per_host_default": 1,
+      "status": "verified",
+      "retrieved": "2026-12-19",
+      "source_url": "https://azure.microsoft.com/pricing/details/virtual-machines/linux/",
+      "data_url": "https://prices.azure.com/api/retail/prices?api-version=2023-01-01-preview&$filter=armRegionName eq 'eastus' and armSkuName eq 'Standard_F8s_v2' and priceType eq 'Consumption'",
+      "evidence": "data/estimated/pricing_raw/azure_Standard_F8s_v2.json (sha256 568d341fcc3e680b173cca105486a5cf1501657d68d44fd501218573f3f67dea; productName 'Virtual Machines FSv2 Series', skuName 'F8s v2', effectiveStartDate 2025-10-01)",
+      "spec_source": "Microsoft Learn, Fsv2-series sizes (https://learn.microsoft.com/azure/virtual-machines/sizes/compute-optimized/fsv2-series); vCPU/RAM not re-fetched in this session"
+    }
+  }
+}

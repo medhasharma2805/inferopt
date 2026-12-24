@@ -1,0 +1,520 @@
+{
+ "provenance": {
+  "capacity": "SIMULATED on MEASURED in-server service times, guard from MEASURED simulator error",
+  "sizing_and_cost": "ESTIMATED (hypothetical deployment; laptop CPU, not a cloud instance)"
+ },
+ "demand_rps": 20000.0,
+ "calibration": {
+  "guard": {
+   "optimistic": 1.0,
+   "central": 1.1096885527674822,
+   "conservative": 1.5836528293014291
+  },
+  "http_allowance_ms": 3.000175,
+  "n_runs": 8,
+  "runs": [
+   2,
+   3,
+   6,
+   7,
+   21,
+   22,
+   23,
+   24
+  ],
+  "ratios": [
+   1.517,
+   1.227,
+   0.947,
+   1.371,
+   1.584,
+   0.992,
+   0.687,
+   0.982
+  ],
+  "rule": "valid Phase 5 runs with offered / in-server throughput > 0.70 and measured server p95 < 1 s",
+  "default_band": "conservative"
+ },
+ "reference_capacities_rps": {
+  "offline_knee_b24_MEASURED_offline": 623.6,
+  "inserver_knee_b24_MEASURED": 557.7,
+  "inserver_b24_mu_model": 557.7
+ },
+ "defaults": {
+  "instance": "aws_c7i_4xlarge",
+  "replicas_per_host": 2,
+  "contention_derate": 0.1
+ },
+ "pricing": {
+  "aws_c7i_4xlarge": {
+   "provider": "AWS",
+   "type": "c7i.4xlarge",
+   "region": "us-east-1 (US East, N. Virginia)",
+   "vcpu": 16,
+   "memory_gib": 32.0,
+   "hourly_usd": 0.714,
+   "status": "verified",
+   "retrieved": "2026-12-19",
+   "source_url": "https://aws.amazon.com/ec2/pricing/on-demand/"
+  },
+  "aws_c7i_2xlarge": {
+   "provider": "AWS",
+   "type": "c7i.2xlarge",
+   "region": "us-east-1 (US East, N. Virginia)",
+   "vcpu": 8,
+   "memory_gib": 16.0,
+   "hourly_usd": 0.357,
+   "status": "verified",
+   "retrieved": "2026-12-19",
+   "source_url": "https://aws.amazon.com/ec2/pricing/on-demand/"
+  },
+  "azure_f16s_v2": {
+   "provider": "Azure",
+   "type": "Standard_F16s_v2",
+   "region": "eastus (East US)",
+   "vcpu": 16,
+   "memory_gib": 32.0,
+   "hourly_usd": 0.677,
+   "status": "verified",
+   "retrieved": "2026-12-19",
+   "source_url": "https://azure.microsoft.com/pricing/details/virtual-machines/linux/"
+  },
+  "azure_f8s_v2": {
+   "provider": "Azure",
+   "type": "Standard_F8s_v2",
+   "region": "eastus (East US)",
+   "vcpu": 8,
+   "memory_gib": 16.0,
+   "hourly_usd": 0.338,
+   "status": "verified",
+   "retrieved": "2026-12-19",
+   "source_url": "https://azure.microsoft.com/pricing/details/virtual-machines/linux/"
+  }
+ },
+ "recommendations": {
+  "50": {
+   "cost_optimized": {
+    "config": "b16_w0",
+    "replicas": 53,
+    "hosts": 27,
+    "monthly_usd": 14072.94,
+    "annual_usd": 168875.28,
+    "p95_ms": 48.2,
+    "capacity_per_replica_rps": 437.4,
+    "above_70pct_load": true,
+    "monthly_usd_band": {
+     "optimistic": 12509.28,
+     "central": 13030.5,
+     "conservative": 14072.94
+    },
+    "savings": {
+     "no_batching": {
+      "baseline_monthly_usd": 19806.36,
+      "saving_monthly_usd": 5733.42,
+      "saving_frac": 0.2895
+     },
+     "original_baseline_b32_w10": {
+      "baseline_monthly_usd": 17721.48,
+      "saving_monthly_usd": 3648.54,
+      "saving_frac": 0.2059
+     },
+     "knee_b24_w0": {
+      "baseline_monthly_usd": 14072.94,
+      "saving_monthly_usd": 0.0,
+      "saving_frac": 0.0
+     }
+    }
+   },
+   "balanced": {
+    "config": "b16_w0",
+    "replicas": 53,
+    "hosts": 27,
+    "monthly_usd": 14072.94,
+    "annual_usd": 168875.28,
+    "p95_ms": 48.2,
+    "capacity_per_replica_rps": 437.4,
+    "above_70pct_load": true,
+    "monthly_usd_band": {
+     "optimistic": 12509.28,
+     "central": 13030.5,
+     "conservative": 14072.94
+    },
+    "savings": {
+     "no_batching": {
+      "baseline_monthly_usd": 19806.36,
+      "saving_monthly_usd": 5733.42,
+      "saving_frac": 0.2895
+     },
+     "original_baseline_b32_w10": {
+      "baseline_monthly_usd": 17721.48,
+      "saving_monthly_usd": 3648.54,
+      "saving_frac": 0.2059
+     },
+     "knee_b24_w0": {
+      "baseline_monthly_usd": 14072.94,
+      "saving_monthly_usd": 0.0,
+      "saving_frac": 0.0
+     }
+    }
+   },
+   "latency_optimized": {
+    "config": "b2_w0",
+    "replicas": 60,
+    "hosts": 30,
+    "monthly_usd": 15636.6,
+    "annual_usd": 187639.2,
+    "p95_ms": 45.8,
+    "capacity_per_replica_rps": 370.6,
+    "above_70pct_load": true,
+    "monthly_usd_band": {
+     "optimistic": 15636.6,
+     "central": 15636.6,
+     "conservative": 15636.6
+    },
+    "savings": {
+     "no_batching": {
+      "baseline_monthly_usd": 19806.36,
+      "saving_monthly_usd": 4169.76,
+      "saving_frac": 0.2105
+     },
+     "original_baseline_b32_w10": {
+      "baseline_monthly_usd": 17721.48,
+      "saving_monthly_usd": 2084.88,
+      "saving_frac": 0.1176
+     },
+     "knee_b24_w0": {
+      "baseline_monthly_usd": 14072.94,
+      "saving_monthly_usd": -1563.66,
+      "saving_frac": -0.1111
+     }
+    }
+   }
+  },
+  "100": {
+   "cost_optimized": {
+    "config": "b24_w0",
+    "replicas": 48,
+    "hosts": 24,
+    "monthly_usd": 12509.28,
+    "annual_usd": 150111.36,
+    "p95_ms": 69.7,
+    "capacity_per_replica_rps": 472.6,
+    "above_70pct_load": true,
+    "monthly_usd_band": {
+     "optimistic": 12509.28,
+     "central": 12509.28,
+     "conservative": 12509.28
+    },
+    "savings": {
+     "no_batching": {
+      "baseline_monthly_usd": 19285.14,
+      "saving_monthly_usd": 6775.86,
+      "saving_frac": 0.3514
+     },
+     "original_baseline_b32_w10": {
+      "baseline_monthly_usd": 12509.28,
+      "saving_monthly_usd": 0.0,
+      "saving_frac": 0.0
+     },
+     "knee_b24_w0": {
+      "baseline_monthly_usd": 12509.28,
+      "saving_monthly_usd": 0.0,
+      "saving_frac": 0.0
+     }
+    }
+   },
+   "balanced": {
+    "config": "b2_w0",
+    "replicas": 60,
+    "hosts": 30,
+    "monthly_usd": 15636.6,
+    "annual_usd": 187639.2,
+    "p95_ms": 45.8,
+    "capacity_per_replica_rps": 370.6,
+    "above_70pct_load": true,
+    "monthly_usd_band": {
+     "optimistic": 15636.6,
+     "central": 15636.6,
+     "conservative": 15636.6
+    },
+    "savings": {
+     "no_batching": {
+      "baseline_monthly_usd": 19285.14,
+      "saving_monthly_usd": 3648.54,
+      "saving_frac": 0.1892
+     },
+     "original_baseline_b32_w10": {
+      "baseline_monthly_usd": 12509.28,
+      "saving_monthly_usd": -3127.32,
+      "saving_frac": -0.25
+     },
+     "knee_b24_w0": {
+      "baseline_monthly_usd": 12509.28,
+      "saving_monthly_usd": -3127.32,
+      "saving_frac": -0.25
+     }
+    }
+   },
+   "latency_optimized": {
+    "config": "b2_w0",
+    "replicas": 60,
+    "hosts": 30,
+    "monthly_usd": 15636.6,
+    "annual_usd": 187639.2,
+    "p95_ms": 45.8,
+    "capacity_per_replica_rps": 370.6,
+    "above_70pct_load": true,
+    "monthly_usd_band": {
+     "optimistic": 15636.6,
+     "central": 15636.6,
+     "conservative": 15636.6
+    },
+    "savings": {
+     "no_batching": {
+      "baseline_monthly_usd": 19285.14,
+      "saving_monthly_usd": 3648.54,
+      "saving_frac": 0.1892
+     },
+     "original_baseline_b32_w10": {
+      "baseline_monthly_usd": 12509.28,
+      "saving_monthly_usd": -3127.32,
+      "saving_frac": -0.25
+     },
+     "knee_b24_w0": {
+      "baseline_monthly_usd": 12509.28,
+      "saving_monthly_usd": -3127.32,
+      "saving_frac": -0.25
+     }
+    }
+   }
+  },
+  "200": {
+   "cost_optimized": {
+    "config": "b32_w0",
+    "replicas": 47,
+    "hosts": 24,
+    "monthly_usd": 12509.28,
+    "annual_usd": 150111.36,
+    "p95_ms": 76.8,
+    "capacity_per_replica_rps": 474.0,
+    "above_70pct_load": true,
+    "monthly_usd_band": {
+     "optimistic": 12509.28,
+     "central": 12509.28,
+     "conservative": 12509.28
+    },
+    "savings": {
+     "no_batching": {
+      "baseline_monthly_usd": 19285.14,
+      "saving_monthly_usd": 6775.86,
+      "saving_frac": 0.3514
+     },
+     "original_baseline_b32_w10": {
+      "baseline_monthly_usd": 12509.28,
+      "saving_monthly_usd": 0.0,
+      "saving_frac": 0.0
+     },
+     "knee_b24_w0": {
+      "baseline_monthly_usd": 12509.28,
+      "saving_monthly_usd": 0.0,
+      "saving_frac": 0.0
+     }
+    }
+   },
+   "balanced": {
+    "config": "b2_w0",
+    "replicas": 60,
+    "hosts": 30,
+    "monthly_usd": 15636.6,
+    "annual_usd": 187639.2,
+    "p95_ms": 45.8,
+    "capacity_per_replica_rps": 370.6,
+    "above_70pct_load": true,
+    "monthly_usd_band": {
+     "optimistic": 15636.6,
+     "central": 15636.6,
+     "conservative": 15636.6
+    },
+    "savings": {
+     "no_batching": {
+      "baseline_monthly_usd": 19285.14,
+      "saving_monthly_usd": 3648.54,
+      "saving_frac": 0.1892
+     },
+     "original_baseline_b32_w10": {
+      "baseline_monthly_usd": 12509.28,
+      "saving_monthly_usd": -3127.32,
+      "saving_frac": -0.25
+     },
+     "knee_b24_w0": {
+      "baseline_monthly_usd": 12509.28,
+      "saving_monthly_usd": -3127.32,
+      "saving_frac": -0.25
+     }
+    }
+   },
+   "latency_optimized": {
+    "config": "b2_w0",
+    "replicas": 60,
+    "hosts": 30,
+    "monthly_usd": 15636.6,
+    "annual_usd": 187639.2,
+    "p95_ms": 45.8,
+    "capacity_per_replica_rps": 370.6,
+    "above_70pct_load": true,
+    "monthly_usd_band": {
+     "optimistic": 15636.6,
+     "central": 15636.6,
+     "conservative": 15636.6
+    },
+    "savings": {
+     "no_batching": {
+      "baseline_monthly_usd": 19285.14,
+      "saving_monthly_usd": 3648.54,
+      "saving_frac": 0.1892
+     },
+     "original_baseline_b32_w10": {
+      "baseline_monthly_usd": 12509.28,
+      "saving_monthly_usd": -3127.32,
+      "saving_frac": -0.25
+     },
+     "knee_b24_w0": {
+      "baseline_monthly_usd": 12509.28,
+      "saving_monthly_usd": -3127.32,
+      "saving_frac": -0.25
+     }
+    }
+   }
+  }
+ },
+ "cost_ties": {
+  "50": [
+   "b8_w2",
+   "b16_w0"
+  ],
+  "100": [
+   "b16_w0",
+   "b16_w2",
+   "b16_w5",
+   "b16_w10",
+   "b24_w0",
+   "b24_w2",
+   "b24_w5",
+   "b24_w10",
+   "b32_w0",
+   "b32_w2",
+   "b32_w10",
+   "b64_w0",
+   "b64_w10"
+  ],
+  "200": [
+   "b16_w0",
+   "b16_w2",
+   "b16_w5",
+   "b16_w10",
+   "b24_w0",
+   "b24_w2",
+   "b24_w5",
+   "b24_w10",
+   "b32_w0",
+   "b32_w2",
+   "b32_w5",
+   "b32_w10",
+   "b64_w10"
+  ]
+ },
+ "recommendation_rule": "only capacities that passed the fresh-seed re-check are eligible (rule added after the first full run showed fragile SLA-50 boundaries); ties at the lowest cost are listed in cost_ties",
+ "cross_check": [
+  {
+   "policy": "fixed:24:0",
+   "config": "b24_w0",
+   "sla_ms": 50,
+   "measured_highest_pass_rps": 437.6296296296296,
+   "measured_lowest_fail_rps": 429.037037037037,
+   "est_optimistic_rps": 470.1665016270431,
+   "optimistic_below_lowest_fail": false,
+   "est_central_rps": 465.88384270035664,
+   "central_below_lowest_fail": false,
+   "est_conservative_rps": 437.52569575337833,
+   "conservative_below_lowest_fail": false,
+   "default_vs_highest_pass": -0.0002,
+   "non_monotone_measurements": true
+  },
+  {
+   "policy": "fixed:24:0",
+   "config": "b24_w0",
+   "sla_ms": 100,
+   "measured_highest_pass_rps": 437.6296296296296,
+   "measured_lowest_fail_rps": 518.2962962962963,
+   "est_optimistic_rps": 473.98617039949323,
+   "optimistic_below_lowest_fail": true,
+   "est_central_rps": 473.98617039949323,
+   "central_below_lowest_fail": true,
+   "est_conservative_rps": 472.5971999367841,
+   "conservative_below_lowest_fail": true,
+   "default_vs_highest_pass": 0.0799,
+   "non_monotone_measurements": false
+  },
+  {
+   "policy": "fixed:24:0",
+   "config": "b24_w0",
+   "sla_ms": 200,
+   "measured_highest_pass_rps": 530.0,
+   "measured_lowest_fail_rps": 592.0,
+   "est_optimistic_rps": 473.98617039949323,
+   "optimistic_below_lowest_fail": true,
+   "est_central_rps": 473.98617039949323,
+   "central_below_lowest_fail": true,
+   "est_conservative_rps": 473.98617039949323,
+   "conservative_below_lowest_fail": true,
+   "default_vs_highest_pass": -0.1057,
+   "non_monotone_measurements": false
+  },
+  {
+   "policy": "fixed:8:5",
+   "config": "b8_w5",
+   "sla_ms": 50,
+   "measured_highest_pass_rps": 454.962962962963,
+   "measured_lowest_fail_rps": 461.6296296296296,
+   "est_optimistic_rps": 461.57655986695886,
+   "optimistic_below_lowest_fail": true,
+   "est_central_rps": 461.57655986695886,
+   "central_below_lowest_fail": true,
+   "est_conservative_rps": 425.6198022118771,
+   "conservative_below_lowest_fail": true,
+   "default_vs_highest_pass": -0.0645,
+   "non_monotone_measurements": false
+  },
+  {
+   "policy": "fixed:8:5",
+   "config": "b8_w5",
+   "sla_ms": 100,
+   "measured_highest_pass_rps": 509.3333333333333,
+   "measured_lowest_fail_rps": null,
+   "est_optimistic_rps": 461.57655986695886,
+   "optimistic_below_lowest_fail": null,
+   "est_central_rps": 461.57655986695886,
+   "central_below_lowest_fail": null,
+   "est_conservative_rps": 461.57655986695886,
+   "conservative_below_lowest_fail": null,
+   "default_vs_highest_pass": -0.0938,
+   "non_monotone_measurements": false
+  },
+  {
+   "policy": "fixed:8:5",
+   "config": "b8_w5",
+   "sla_ms": 200,
+   "measured_highest_pass_rps": 509.3333333333333,
+   "measured_lowest_fail_rps": null,
+   "est_optimistic_rps": 461.57655986695886,
+   "optimistic_below_lowest_fail": null,
+   "est_central_rps": 461.57655986695886,
+   "central_below_lowest_fail": null,
+   "est_conservative_rps": 461.57655986695886,
+   "conservative_below_lowest_fail": null,
+   "default_vs_highest_pass": -0.0938,
+   "non_monotone_measurements": false
+  }
+ ],
+ "quick": false
+}

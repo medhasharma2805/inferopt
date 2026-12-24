@@ -1,0 +1,12 @@
+{
+  "provenance": "SIMULATED (unseen traces)",
+  "mean_violation": {
+    "adaptive": 0.2119,
+    "adaptive_exact": 0.1703
+  },
+  "max_p95_ms": {
+    "adaptive": 97.3,
+    "adaptive_exact": 107.8
+  },
+  "adopt_exact": false
+}

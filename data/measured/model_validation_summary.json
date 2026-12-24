@@ -1,0 +1,110 @@
+{
+  "provenance": "MEASURED targets vs predictions from the offline (MEASURED) profile; diagnostics use same-run data",
+  "note": "des_inserver_http adds client/HTTP overhead, so it is meaningful for client targets only",
+  "runs_used": 20,
+  "runs_excluded_invalid": 0,
+  "unstable_predictions": {
+    "mm1": 0,
+    "mg1": 12
+  },
+  "mape_pct": {
+    "client_p50_all": {
+      "mm1": 71.8,
+      "mg1": 57.4,
+      "des": 19.6,
+      "des_inserver": 25.8,
+      "des_inserver_http": 15.2
+    },
+    "client_p50_load_le_70": {
+      "mm1": 75.4,
+      "mg1": 57.4,
+      "des": 11.2,
+      "des_inserver": 24.4,
+      "des_inserver_http": 10.6
+    },
+    "client_p50_load_gt_70": {
+      "mm1": 66.5,
+      "mg1": NaN,
+      "des": 32.2,
+      "des_inserver": 28.0,
+      "des_inserver_http": 22.0
+    },
+    "client_p95_all": {
+      "mm1": 51.3,
+      "mg1": 162.7,
+      "des": 23.0,
+      "des_inserver": 24.4,
+      "des_inserver_http": 19.4
+    },
+    "client_p95_load_le_70": {
+      "mm1": 47.6,
+      "mg1": 162.7,
+      "des": 9.4,
+      "des_inserver": 20.6,
+      "des_inserver_http": 13.9
+    },
+    "client_p95_load_gt_70": {
+      "mm1": 56.8,
+      "mg1": NaN,
+      "des": 43.3,
+      "des_inserver": 30.0,
+      "des_inserver_http": 27.5
+    },
+    "server_p50_all": {
+      "mm1": 68.4,
+      "mg1": 61.0,
+      "des": 17.4,
+      "des_inserver": 17.2,
+      "des_inserver_http": 11.0
+    },
+    "server_p50_load_le_70": {
+      "mm1": 71.4,
+      "mg1": 61.0,
+      "des": 6.4,
+      "des_inserver": 13.0,
+      "des_inserver_http": 7.0
+    },
+    "server_p50_load_gt_70": {
+      "mm1": 63.9,
+      "mg1": NaN,
+      "des": 33.8,
+      "des_inserver": 23.5,
+      "des_inserver_http": 17.1
+    },
+    "server_p95_all": {
+      "mm1": 48.7,
+      "mg1": 187.0,
+      "des": 22.8,
+      "des_inserver": 18.9,
+      "des_inserver_http": 14.6
+    },
+    "server_p95_load_le_70": {
+      "mm1": 42.5,
+      "mg1": 187.0,
+      "des": 9.1,
+      "des_inserver": 13.0,
+      "des_inserver_http": 7.4
+    },
+    "server_p95_load_gt_70": {
+      "mm1": 58.1,
+      "mg1": NaN,
+      "des": 43.3,
+      "des_inserver": 27.9,
+      "des_inserver_http": 25.3
+    }
+  },
+  "inserver_capacity": {
+    "batch_size": 24,
+    "capacity_rps": 557.7,
+    "n_batches": 1364,
+    "inserver_mean_ms": 43.03,
+    "offline_mean_ms": 38.49,
+    "offline_capacity_rps": 623.6
+  },
+  "inserver_capacity_max_any_b": {
+    "batch_size": 20,
+    "capacity_rps": 588.2,
+    "n_batches": 354
+  },
+  "closed_loop_max_throughput_rps": 565.3
+}

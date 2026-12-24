@@ -1,0 +1,111 @@
+{
+  "provenance": "SIMULATED feature windows (configurations sampled, not measured traffic)",
+  "same_distribution": {
+    "rows": 500,
+    "status": "none",
+    "features": {
+      "arrival_rps": {
+        "psi": 0.01273863736440304,
+        "level": "none",
+        "ks_stat": 0.04025,
+        "ks_pvalue": 0.6849223064744828
+      },
+      "max_batch": {
+        "psi": 0.029196478579332105,
+        "level": "none",
+        "ks_stat": 0.0455,
+        "ks_pvalue": 0.5314218724518511
+      },
+      "max_wait_ms": {
+        "psi": 0.017870711095578265,
+        "level": "none",
+        "ks_stat": 0.02875,
+        "ks_pvalue": 0.9543466428303141
+      },
+      "sla_ms": {
+        "psi": 0.015409876079305714,
+        "level": "none",
+        "ks_stat": 0.0545,
+        "ks_pvalue": 0.3084922098081474
+      },
+      "rho": {
+        "psi": 0.06531861735962648,
+        "level": "none",
+        "ks_stat": 0.0335,
+        "ks_pvalue": 0.8678735869001786
+      },
+      "load_vs_capacity": {
+        "psi": 0.02080616985203406,
+        "level": "none",
+        "ks_stat": 0.03875,
+        "ks_pvalue": 0.7287954519344015
+      },
+      "log_pred_p95_over_sla": {
+        "psi": 0.06986265474194604,
+        "level": "none",
+        "ks_stat": 0.08375,
+        "ks_pvalue": 0.025132873799936714
+      },
+      "arithmetic_intensity": {
+        "psi": 0.029196478579332105,
+        "level": "none",
+        "ks_stat": 0.0455,
+        "ks_pvalue": 0.5314218724518511
+      }
+    }
+  },
+  "shifted_high_load": {
+    "rows": 500,
+    "status": "major",
+    "features": {
+      "arrival_rps": {
+        "psi": 3.8081627987875017,
+        "level": "major",
+        "ks_stat": 0.52,
+        "ks_pvalue": 1.540900433681232e-76
+      },
+      "max_batch": {
+        "psi": 0.012305657882677321,
+        "level": "none",
+        "ks_stat": 0.026,
+        "ks_pvalue": 0.981807647447776
+      },
+      "max_wait_ms": {
+        "psi": 5.288741957311893,
+        "level": "major",
+        "ks_stat": 0.61625,
+        "ks_pvalue": 7.481593467739691e-110
+      },
+      "sla_ms": {
+        "psi": 0.03026903790964955,
+        "level": "none",
+        "ks_stat": 0.04325,
+        "ks_pvalue": 0.5963504281407818
+      },
+      "rho": {
+        "psi": 2.373682503716589,
+        "level": "major",
+        "ks_stat": 0.38275,
+        "ks_pvalue": 1.0610492372502903e-40
+      },
+      "load_vs_capacity": {
+        "psi": 3.020858938308544,
+        "level": "major",
+        "ks_stat": 0.431,
+        "ks_pvalue": 7.336917998999334e-52
+      },
+      "log_pred_p95_over_sla": {
+        "psi": 2.3371154236510856,
+        "level": "major",
+        "ks_stat": 0.38675,
+        "ks_pvalue": 1.4355680791254674e-41
+      },
+      "arithmetic_intensity": {
+        "psi": 0.012305657882677321,
+        "level": "none",
+        "ks_stat": 0.026,
+        "ks_pvalue": 0.981807647447776
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "provenance": "SIMULATED (measured service times)",
+  "sla_ms": 100.0,
+  "duration_s": 20.0,
+  "seed": 42,
+  "rows": 80
+}

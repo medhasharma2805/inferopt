@@ -1,0 +1,18 @@
+# Allowlist: ignore everything, then admit only what the runtime image needs.
+# (Keeps .env, venvs, legacy/, .git, raw measurements and personal files out of the build context.)
+*
+
+!pyproject.toml
+!requirements.txt
+!requirements-torch.txt
+!inferopt/
+!configs/pricing.json
+!artifacts/sla_model.joblib
+!artifacts/capacity_tables.json
+!artifacts/cost_tables.json
+!data/measured/service_profile_cpu.csv
+!data/measured/roofline_cpu.json
+!data/simulated/scenarios.csv
+
+**/__pycache__
+**/*.py[cod]

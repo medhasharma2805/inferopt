@@ -1,0 +1,24 @@
+{
+  "provenance": "MEASURED",
+  "batch_size": 24,
+  "passes": 40,
+  "logical_cpus": 16,
+  "physical_cores": 12,
+  "results": {
+    "cpus_0_to_7": {
+      "mean_ms": 36.65940499995486,
+      "median_ms": 37.09019999951124,
+      "p95_ms": 45.653400011360645
+    },
+    "cpus_8_to_15": {
+      "mean_ms": 73.27710000026855,
+      "median_ms": 73.35950000560842,
+      "p95_ms": 79.69579999917187
+    },
+    "all_cpus": {
+      "mean_ms": 65.9474850006518,
+      "median_ms": 66.7045500013046,
+      "p95_ms": 72.10700001451187
+    }
+  }
+}

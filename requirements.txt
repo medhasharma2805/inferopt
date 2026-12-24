@@ -1,0 +1,17 @@
+# Runtime dependencies (no torch: see requirements-torch.txt).
+# Pinned to versions verified on Windows 11 / Python 3.13; all ship wheels for
+# win_amd64, manylinux x86_64/aarch64 and macOS arm64.
+fastapi==0.136.1
+uvicorn==0.47.0
+httptools==0.9.0
+pydantic==2.13.4
+numpy==2.4.5
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.8.0
+joblib==1.5.3
+psutil==7.2.2
+prometheus-client==0.27.0
+# torch needs setuptools>=77.0.3 at runtime; the PyTorch CPU index serves a vulnerable 78.1.0, so pin a patched release
+# here (installed from PyPI before torch, in Docker and CI alike).
+setuptools==84.2.1

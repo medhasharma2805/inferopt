@@ -1,0 +1,53 @@
+# InferOpt + Prometheus + Grafana. All ports are published on 127.0.0.1 only.
+#   cp .env.example .env    # then set GRAFANA_ADMIN_PASSWORD (required)
+#   docker compose up --build -d
+#   API http://127.0.0.1:8000/docs   Prometheus http://127.0.0.1:9090   Grafana http://127.0.0.1:3000
+name: inferopt
+
+services:
+  inferopt:
+    build:
+      context: .
+      args:
+        WITH_TORCH: ${WITH_TORCH:-true}
+    image: inferopt:latest
+    environment:
+      INFEROPT_BACKEND: ${INFEROPT_BACKEND:-fake}
+      INFEROPT_POLICY: ${INFEROPT_POLICY:-adaptive:100}
+      INFEROPT_MAX_QUEUE: ${INFEROPT_MAX_QUEUE:-2048}
+      INFEROPT_LOG_LEVEL: ${INFEROPT_LOG_LEVEL:-INFO}
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=2d
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+    depends_on:
+      inferopt:
+        condition: service_healthy
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set GRAFANA_ADMIN_PASSWORD in .env}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/inferopt.json
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - prometheus
+    restart: unless-stopped

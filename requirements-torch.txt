@@ -1,0 +1,4 @@
+# CPU-only PyTorch (~1 GB installed instead of ~2.5+ GB for CUDA builds).
+# Install with:  pip install -r requirements-torch.txt
+--index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0

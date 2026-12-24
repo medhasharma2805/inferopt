@@ -1,0 +1,781 @@
+{
+  "provenance": "SIMULATED capacity on MEASURED service times",
+  "device": "cpu",
+  "rule": "max \u03bb with simulated p95 <= SLA and \u03bb/\u03bc_B <= 0.85 (bisection, 12 steps, 10k requests)",
+  "tables": {
+    "50": [
+      {
+        "max_batch": 24,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 458.1425444230583,
+        "p95_at_capacity_ms": 46.16775484814952,
+        "rho_at_capacity": 0.7346926025390627,
+        "busy_fraction_at_capacity": 0.9837624508240304
+      },
+      {
+        "max_batch": 8,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 455.6630047069265,
+        "p95_at_capacity_ms": 35.56272192864172,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.981644754306372
+      },
+      {
+        "max_batch": 8,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 455.6630047069265,
+        "p95_at_capacity_ms": 35.351079673967526,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.9667193166540208
+      },
+      {
+        "max_batch": 8,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 455.6630047069265,
+        "p95_at_capacity_ms": 41.515969355506,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.9379553361337286
+      },
+      {
+        "max_batch": 8,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 455.6630047069265,
+        "p95_at_capacity_ms": 49.06545377728359,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8952394061609423
+      },
+      {
+        "max_batch": 32,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 455.5541684658659,
+        "p95_at_capacity_ms": 49.75924130736884,
+        "rho_at_capacity": 0.7305417968750002,
+        "busy_fraction_at_capacity": 0.9807920749125588
+      },
+      {
+        "max_batch": 64,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 455.5541684658659,
+        "p95_at_capacity_ms": 49.75924130736884,
+        "rho_at_capacity": 0.7305417968750002,
+        "busy_fraction_at_capacity": 0.9807920749125588
+      },
+      {
+        "max_batch": 24,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 450.1185789557618,
+        "p95_at_capacity_ms": 46.30162519322157,
+        "rho_at_capacity": 0.7218251049804688,
+        "busy_fraction_at_capacity": 0.9662508635169185
+      },
+      {
+        "max_batch": 32,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 449.73032256218295,
+        "p95_at_capacity_ms": 49.22036490417176,
+        "rho_at_capacity": 0.7212024841308595,
+        "busy_fraction_at_capacity": 0.965163552726563
+      },
+      {
+        "max_batch": 64,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 449.73032256218295,
+        "p95_at_capacity_ms": 49.22036490417176,
+        "rho_at_capacity": 0.7212024841308595,
+        "busy_fraction_at_capacity": 0.965163552726563
+      },
+      {
+        "max_batch": 16,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 448.76407765153465,
+        "p95_at_capacity_ms": 45.968798212353335,
+        "rho_at_capacity": 0.8370099621582031,
+        "busy_fraction_at_capacity": 0.9644159240573928
+      },
+      {
+        "max_batch": 16,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 446.3160712770408,
+        "p95_at_capacity_ms": 47.57081609620888,
+        "rho_at_capacity": 0.8324440759277344,
+        "busy_fraction_at_capacity": 0.9781348730006284
+      },
+      {
+        "max_batch": 24,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 444.941827041377,
+        "p95_at_capacity_ms": 43.7047636826934,
+        "rho_at_capacity": 0.7135234936523439,
+        "busy_fraction_at_capacity": 0.9266894816830636
+      },
+      {
+        "max_batch": 32,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 444.941827041377,
+        "p95_at_capacity_ms": 43.68991449193572,
+        "rho_at_capacity": 0.7135234936523439,
+        "busy_fraction_at_capacity": 0.9267171106895867
+      },
+      {
+        "max_batch": 64,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 444.941827041377,
+        "p95_at_capacity_ms": 43.68991449193572,
+        "rho_at_capacity": 0.7135234936523439,
+        "busy_fraction_at_capacity": 0.9267171106895867
+      },
+      {
+        "max_batch": 16,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 441.5313315450755,
+        "p95_at_capacity_ms": 39.34204317337955,
+        "rho_at_capacity": 0.8235198437499999,
+        "busy_fraction_at_capacity": 0.9252844465761527
+      },
+      {
+        "max_batch": 32,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 430.05866528752057,
+        "p95_at_capacity_ms": 49.18335792648439,
+        "rho_at_capacity": 0.6896563610839845,
+        "busy_fraction_at_capacity": 0.86342513058324
+      },
+      {
+        "max_batch": 64,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 430.05866528752057,
+        "p95_at_capacity_ms": 49.18335792648439,
+        "rho_at_capacity": 0.6896563610839845,
+        "busy_fraction_at_capacity": 0.86342513058324
+      },
+      {
+        "max_batch": 24,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 429.4115712982224,
+        "p95_at_capacity_ms": 49.609577017698136,
+        "rho_at_capacity": 0.6886186596679688,
+        "busy_fraction_at_capacity": 0.8603144287284639
+      },
+      {
+        "max_batch": 4,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 421.4974801988857,
+        "p95_at_capacity_ms": 31.526657720263337,
+        "rho_at_capacity": 0.8498774597167967,
+        "busy_fraction_at_capacity": 0.9681935791447828
+      },
+      {
+        "max_batch": 4,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 421.4974801988857,
+        "p95_at_capacity_ms": 38.26051051275135,
+        "rho_at_capacity": 0.8498774597167967,
+        "busy_fraction_at_capacity": 0.9478535701948441
+      },
+      {
+        "max_batch": 4,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 421.4974801988857,
+        "p95_at_capacity_ms": 35.7065948672116,
+        "rho_at_capacity": 0.8498774597167967,
+        "busy_fraction_at_capacity": 0.9153879177076027
+      },
+      {
+        "max_batch": 4,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 421.4974801988857,
+        "p95_at_capacity_ms": 32.65612076263259,
+        "rho_at_capacity": 0.8498774597167967,
+        "busy_fraction_at_capacity": 0.8763069357388015
+      },
+      {
+        "max_batch": 16,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 420.3894583108103,
+        "p95_at_capacity_ms": 49.65324873532288,
+        "rho_at_capacity": 0.7840871899414062,
+        "busy_fraction_at_capacity": 0.8489438849398764
+      },
+      {
+        "max_batch": 2,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 297.66105149132284,
+        "p95_at_capacity_ms": 34.05895484013124,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8901075393481874
+      },
+      {
+        "max_batch": 2,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 297.66105149132284,
+        "p95_at_capacity_ms": 34.161930857413424,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8752287576550943
+      },
+      {
+        "max_batch": 2,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 297.66105149132284,
+        "p95_at_capacity_ms": 32.482277716347006,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8668081905222444
+      },
+      {
+        "max_batch": 2,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 297.66105149132284,
+        "p95_at_capacity_ms": 31.634232599772535,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8617428658544988
+      },
+      {
+        "max_batch": 1,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 263.18393348661675,
+        "p95_at_capacity_ms": 33.652431207587554,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8624860564521256
+      },
+      {
+        "max_batch": 1,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 263.18393348661675,
+        "p95_at_capacity_ms": 33.652431207587554,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8624860564521256
+      },
+      {
+        "max_batch": 1,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 263.18393348661675,
+        "p95_at_capacity_ms": 33.652431207587554,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8624860564521256
+      },
+      {
+        "max_batch": 1,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 263.18393348661675,
+        "p95_at_capacity_ms": 33.652431207587554,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8624860564521256
+      }
+    ],
+    "100": [
+      {
+        "max_batch": 24,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 529.969977235148,
+        "p95_at_capacity_ms": 78.17835178841969,
+        "rho_at_capacity": 0.8498774597167971,
+        "busy_fraction_at_capacity": 0.9991194808061019
+      },
+      {
+        "max_batch": 24,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 529.969977235148,
+        "p95_at_capacity_ms": 82.54416970219742,
+        "rho_at_capacity": 0.8498774597167971,
+        "busy_fraction_at_capacity": 0.9971883348816624
+      },
+      {
+        "max_batch": 24,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 529.969977235148,
+        "p95_at_capacity_ms": 80.62782301670458,
+        "rho_at_capacity": 0.8498774597167971,
+        "busy_fraction_at_capacity": 0.9896009155875518
+      },
+      {
+        "max_batch": 24,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 529.969977235148,
+        "p95_at_capacity_ms": 80.01131617313217,
+        "rho_at_capacity": 0.8498774597167971,
+        "busy_fraction_at_capacity": 0.984910574890324
+      },
+      {
+        "max_batch": 32,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 529.969977235148,
+        "p95_at_capacity_ms": 92.88466816822209,
+        "rho_at_capacity": 0.8498774597167971,
+        "busy_fraction_at_capacity": 0.9991821282997628
+      },
+      {
+        "max_batch": 32,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 529.969977235148,
+        "p95_at_capacity_ms": 80.25152709602425,
+        "rho_at_capacity": 0.8498774597167971,
+        "busy_fraction_at_capacity": 0.9969308280221401
+      },
+      {
+        "max_batch": 32,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 529.969977235148,
+        "p95_at_capacity_ms": 97.92577295775116,
+        "rho_at_capacity": 0.8498774597167971,
+        "busy_fraction_at_capacity": 0.9949325845837323
+      },
+      {
+        "max_batch": 32,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 529.969977235148,
+        "p95_at_capacity_ms": 91.15158598197972,
+        "rho_at_capacity": 0.8498774597167971,
+        "busy_fraction_at_capacity": 0.9835452779828127
+      },
+      {
+        "max_batch": 64,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 516.6398410556071,
+        "p95_at_capacity_ms": 81.9903869686768,
+        "rho_at_capacity": 0.8285008105468753,
+        "busy_fraction_at_capacity": 0.9760072638403209
+      },
+      {
+        "max_batch": 64,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 514.8279778855723,
+        "p95_at_capacity_ms": 89.22026750421234,
+        "rho_at_capacity": 0.8255952465820313,
+        "busy_fraction_at_capacity": 0.9963936101289591
+      },
+      {
+        "max_batch": 64,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 506.415756024697,
+        "p95_at_capacity_ms": 83.97886408116264,
+        "rho_at_capacity": 0.8121051281738283,
+        "busy_fraction_at_capacity": 0.9811792505856733
+      },
+      {
+        "max_batch": 64,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 494.7680642173311,
+        "p95_at_capacity_ms": 89.69761147971921,
+        "rho_at_capacity": 0.793426502685547,
+        "busy_fraction_at_capacity": 0.9890029456167382
+      },
+      {
+        "max_batch": 8,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 455.6630047069265,
+        "p95_at_capacity_ms": 35.56272192864172,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.981644754306372
+      },
+      {
+        "max_batch": 8,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 455.6630047069265,
+        "p95_at_capacity_ms": 35.351079673967526,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.9667193166540208
+      },
+      {
+        "max_batch": 8,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 455.6630047069265,
+        "p95_at_capacity_ms": 41.515969355506,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.9379553361337286
+      },
+      {
+        "max_batch": 8,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 455.6630047069265,
+        "p95_at_capacity_ms": 49.06545377728359,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8952394061609423
+      },
+      {
+        "max_batch": 16,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 455.6630047069265,
+        "p95_at_capacity_ms": 49.714703450556435,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.9814227154392126
+      },
+      {
+        "max_batch": 16,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 455.6630047069265,
+        "p95_at_capacity_ms": 53.01607800959257,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.9704122252820999
+      },
+      {
+        "max_batch": 16,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 454.77282057074683,
+        "p95_at_capacity_ms": 65.90353230803912,
+        "rho_at_capacity": 0.8482171374511718,
+        "busy_fraction_at_capacity": 0.942248276618669
+      },
+      {
+        "max_batch": 16,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 453.8826364345673,
+        "p95_at_capacity_ms": 81.88678659565042,
+        "rho_at_capacity": 0.8465568151855468,
+        "busy_fraction_at_capacity": 0.9075857013116923
+      },
+      {
+        "max_batch": 4,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 421.4974801988857,
+        "p95_at_capacity_ms": 31.526657720263337,
+        "rho_at_capacity": 0.8498774597167967,
+        "busy_fraction_at_capacity": 0.9681935791447828
+      },
+      {
+        "max_batch": 4,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 421.4974801988857,
+        "p95_at_capacity_ms": 38.26051051275135,
+        "rho_at_capacity": 0.8498774597167967,
+        "busy_fraction_at_capacity": 0.9478535701948441
+      },
+      {
+        "max_batch": 4,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 421.4974801988857,
+        "p95_at_capacity_ms": 35.7065948672116,
+        "rho_at_capacity": 0.8498774597167967,
+        "busy_fraction_at_capacity": 0.9153879177076027
+      },
+      {
+        "max_batch": 4,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 421.4974801988857,
+        "p95_at_capacity_ms": 32.65612076263259,
+        "rho_at_capacity": 0.8498774597167967,
+        "busy_fraction_at_capacity": 0.8763069357388015
+      },
+      {
+        "max_batch": 2,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 297.66105149132284,
+        "p95_at_capacity_ms": 34.05895484013124,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8901075393481874
+      },
+      {
+        "max_batch": 2,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 297.66105149132284,
+        "p95_at_capacity_ms": 34.161930857413424,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8752287576550943
+      },
+      {
+        "max_batch": 2,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 297.66105149132284,
+        "p95_at_capacity_ms": 32.482277716347006,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8668081905222444
+      },
+      {
+        "max_batch": 2,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 297.66105149132284,
+        "p95_at_capacity_ms": 31.634232599772535,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8617428658544988
+      },
+      {
+        "max_batch": 1,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 263.18393348661675,
+        "p95_at_capacity_ms": 33.652431207587554,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8624860564521256
+      },
+      {
+        "max_batch": 1,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 263.18393348661675,
+        "p95_at_capacity_ms": 33.652431207587554,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8624860564521256
+      },
+      {
+        "max_batch": 1,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 263.18393348661675,
+        "p95_at_capacity_ms": 33.652431207587554,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8624860564521256
+      },
+      {
+        "max_batch": 1,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 263.18393348661675,
+        "p95_at_capacity_ms": 33.652431207587554,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8624860564521256
+      }
+    ],
+    "200": [
+      {
+        "max_batch": 24,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 529.969977235148,
+        "p95_at_capacity_ms": 78.17835178841969,
+        "rho_at_capacity": 0.8498774597167971,
+        "busy_fraction_at_capacity": 0.9991194808061019
+      },
+      {
+        "max_batch": 24,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 529.969977235148,
+        "p95_at_capacity_ms": 82.54416970219742,
+        "rho_at_capacity": 0.8498774597167971,
+        "busy_fraction_at_capacity": 0.9971883348816624
+      },
+      {
+        "max_batch": 24,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 529.969977235148,
+        "p95_at_capacity_ms": 80.62782301670458,
+        "rho_at_capacity": 0.8498774597167971,
+        "busy_fraction_at_capacity": 0.9896009155875518
+      },
+      {
+        "max_batch": 24,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 529.969977235148,
+        "p95_at_capacity_ms": 80.01131617313217,
+        "rho_at_capacity": 0.8498774597167971,
+        "busy_fraction_at_capacity": 0.984910574890324
+      },
+      {
+        "max_batch": 32,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 529.969977235148,
+        "p95_at_capacity_ms": 92.88466816822209,
+        "rho_at_capacity": 0.8498774597167971,
+        "busy_fraction_at_capacity": 0.9991821282997628
+      },
+      {
+        "max_batch": 32,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 529.969977235148,
+        "p95_at_capacity_ms": 80.25152709602425,
+        "rho_at_capacity": 0.8498774597167971,
+        "busy_fraction_at_capacity": 0.9969308280221401
+      },
+      {
+        "max_batch": 32,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 529.969977235148,
+        "p95_at_capacity_ms": 97.92577295775116,
+        "rho_at_capacity": 0.8498774597167971,
+        "busy_fraction_at_capacity": 0.9949325845837323
+      },
+      {
+        "max_batch": 32,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 529.969977235148,
+        "p95_at_capacity_ms": 91.15158598197972,
+        "rho_at_capacity": 0.8498774597167971,
+        "busy_fraction_at_capacity": 0.9835452779828127
+      },
+      {
+        "max_batch": 64,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 522.8519433528688,
+        "p95_at_capacity_ms": 93.64567198150287,
+        "rho_at_capacity": 0.8384627441406252,
+        "busy_fraction_at_capacity": 0.9815583669005188
+      },
+      {
+        "max_batch": 64,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 514.8279778855723,
+        "p95_at_capacity_ms": 89.22026750421234,
+        "rho_at_capacity": 0.8255952465820313,
+        "busy_fraction_at_capacity": 0.9963936101289591
+      },
+      {
+        "max_batch": 64,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 506.415756024697,
+        "p95_at_capacity_ms": 83.97886408116264,
+        "rho_at_capacity": 0.8121051281738283,
+        "busy_fraction_at_capacity": 0.9811792505856733
+      },
+      {
+        "max_batch": 64,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 494.7680642173311,
+        "p95_at_capacity_ms": 89.69761147971921,
+        "rho_at_capacity": 0.793426502685547,
+        "busy_fraction_at_capacity": 0.9890029456167382
+      },
+      {
+        "max_batch": 8,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 455.6630047069265,
+        "p95_at_capacity_ms": 35.56272192864172,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.981644754306372
+      },
+      {
+        "max_batch": 8,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 455.6630047069265,
+        "p95_at_capacity_ms": 35.351079673967526,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.9667193166540208
+      },
+      {
+        "max_batch": 8,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 455.6630047069265,
+        "p95_at_capacity_ms": 41.515969355506,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.9379553361337286
+      },
+      {
+        "max_batch": 8,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 455.6630047069265,
+        "p95_at_capacity_ms": 49.06545377728359,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8952394061609423
+      },
+      {
+        "max_batch": 16,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 455.6630047069265,
+        "p95_at_capacity_ms": 49.714703450556435,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.9814227154392126
+      },
+      {
+        "max_batch": 16,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 455.6630047069265,
+        "p95_at_capacity_ms": 53.01607800959257,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.9704122252820999
+      },
+      {
+        "max_batch": 16,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 455.6630047069265,
+        "p95_at_capacity_ms": 107.30365680164931,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.9469157362469467
+      },
+      {
+        "max_batch": 16,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 455.6630047069265,
+        "p95_at_capacity_ms": 86.94392540947061,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.9128100823957295
+      },
+      {
+        "max_batch": 4,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 421.4974801988857,
+        "p95_at_capacity_ms": 31.526657720263337,
+        "rho_at_capacity": 0.8498774597167967,
+        "busy_fraction_at_capacity": 0.9681935791447828
+      },
+      {
+        "max_batch": 4,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 421.4974801988857,
+        "p95_at_capacity_ms": 38.26051051275135,
+        "rho_at_capacity": 0.8498774597167967,
+        "busy_fraction_at_capacity": 0.9478535701948441
+      },
+      {
+        "max_batch": 4,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 421.4974801988857,
+        "p95_at_capacity_ms": 35.7065948672116,
+        "rho_at_capacity": 0.8498774597167967,
+        "busy_fraction_at_capacity": 0.9153879177076027
+      },
+      {
+        "max_batch": 4,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 421.4974801988857,
+        "p95_at_capacity_ms": 32.65612076263259,
+        "rho_at_capacity": 0.8498774597167967,
+        "busy_fraction_at_capacity": 0.8763069357388015
+      },
+      {
+        "max_batch": 2,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 297.66105149132284,
+        "p95_at_capacity_ms": 34.05895484013124,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8901075393481874
+      },
+      {
+        "max_batch": 2,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 297.66105149132284,
+        "p95_at_capacity_ms": 34.161930857413424,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8752287576550943
+      },
+      {
+        "max_batch": 2,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 297.66105149132284,
+        "p95_at_capacity_ms": 32.482277716347006,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8668081905222444
+      },
+      {
+        "max_batch": 2,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 297.66105149132284,
+        "p95_at_capacity_ms": 31.634232599772535,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8617428658544988
+      },
+      {
+        "max_batch": 1,
+        "max_wait_ms": 0.0,
+        "capacity_rps": 263.18393348661675,
+        "p95_at_capacity_ms": 33.652431207587554,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8624860564521256
+      },
+      {
+        "max_batch": 1,
+        "max_wait_ms": 2.0,
+        "capacity_rps": 263.18393348661675,
+        "p95_at_capacity_ms": 33.652431207587554,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8624860564521256
+      },
+      {
+        "max_batch": 1,
+        "max_wait_ms": 5.0,
+        "capacity_rps": 263.18393348661675,
+        "p95_at_capacity_ms": 33.652431207587554,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8624860564521256
+      },
+      {
+        "max_batch": 1,
+        "max_wait_ms": 10.0,
+        "capacity_rps": 263.18393348661675,
+        "p95_at_capacity_ms": 33.652431207587554,
+        "rho_at_capacity": 0.8498774597167968,
+        "busy_fraction_at_capacity": 0.8624860564521256
+      }
+    ]
+  }
+}

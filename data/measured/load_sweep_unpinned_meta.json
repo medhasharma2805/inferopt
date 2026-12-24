@@ -1,0 +1,31 @@
+{
+  "provenance": "MEASURED (torch backend over HTTP on localhost; client and server on the same host)",
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "torch_threads": 4
+  },
+  "pre_check": {
+    "ok": true,
+    "reasons": [],
+    "paging_growth_mb": 0.0,
+    "available_mb": 4366.0,
+    "disk_free_gb": 9.96,
+    "window_s": 10.0,
+    "cpu_sys_pct_10s": 7.4,
+    "power_plugged": true
+  },
+  "gates": {
+    "send_lag_p99_ms": 10.0,
+    "conn_error_frac": 0.01,
+    "min_available_mb": 2048.0,
+    "paging_growth_mb": 50.0
+  },
+  "sla_ms": 100.0,
+  "duration_s": 15.0,
+  "repeats": 2,
+  "warm_frac": 0.1,
+  "wall_s": 641.2,
+  "runs": 30,
+  "valid_runs": 25
+}
