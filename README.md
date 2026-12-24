@@ -100,39 +100,48 @@ The cost estimates come from a laptop, not a cloud machine.
 ## Architecture
 
 ```mermaid
-flowchart LR
-    C["Client"]
+flowchart TB
+    C(["Client"])
 
-    subgraph SRV["FastAPI server (inferopt/serving)"]
-        H["POST /infer handler"]
-        ADM{"Admit?<br/>queue below max_queue<br/>and controller predicts<br/>latency within SLA"}
-        Q[("Request queue<br/>(asyncio futures)")]
-        B["Dynamic batcher<br/>takes up to max_batch,<br/>waits up to max_wait"]
-        M["PyTorch CPU model<br/>Transformer encoder classifier<br/>(thread executor)"]
-        CTRL["Adaptive controller<br/>batch 24, wait 0 ms<br/>EWMA slowdown estimate"]
-        MET["Prometheus metrics<br/>GET /metrics"]
+    subgraph REQ["1 · Inference request path (FastAPI server)"]
+        H["POST /infer"]
+        ADM{"Admit?"}
+        REJ["Overloaded<br/>(request shed)"]
+        Q[("Request queue")]
+        B["Dynamic batcher"]
+        M["PyTorch CPU model"]
     end
 
-    P["Prometheus<br/>(scrapes every 5 s)"]
-    G["Grafana dashboard"]
+    subgraph CTL["2 · Adaptive controller feedback"]
+        CTRL["Adaptive controller<br/>b = 24, wait 0<br/>EWMA slowdown"]
+    end
 
-    C -->|"POST /infer"| H --> ADM
-    ADM -->|"no"| R503["HTTP 503<br/>request shed"]
-    R503 --> C
+    subgraph MON["3 · Monitoring stack"]
+        MET["GET /metrics"]
+        P["Prometheus"]
+        G["Grafana"]
+    end
+
+    C -->|"request"| H --> ADM
     ADM -->|"yes"| Q --> B
-    B -->|"one forward pass per batch"| M
-    M -->|"exec_ms"| B
+    ADM -->|"no: queue full or<br/>predicted > SLA"| REJ
+    REJ -->|"raised to handler"| H
+    B <-->|"one forward<br/>pass per batch"| M
     B -->|"result via future"| H
-    H -->|"200 + timings<br/>(500 if the batch fails)"| C
+    H -->|"HTTP 200 + timings"| C
+    H -->|"HTTP 500<br/>batch failed"| C
+    H -->|"HTTP 503<br/>request shed"| C
 
+    CTRL <-.->|"batch size, wait /<br/>observed exec time"| B
     CTRL -.->|"admit(queue depth)"| ADM
-    CTRL -.->|"batch size, wait"| B
-    B -.->|"observed exec time"| CTRL
 
-    H -.->|"ok / rejected counts"| MET
-    B -.->|"latency, batch size"| MET
-    P -->|"scrapes"| MET
-    G -->|"queries"| P
+    REQ -.->|"counts, latency,<br/>batch size"| MET
+    MET -->|"scraped by<br/>(every 5 s)"| P
+    P -->|"queried by"| G
+
+    %% invisible links: keep the Client and the controller near the top
+    C ~~~ CTRL
+    C ~~~ ADM
 ```
 
 **Request lifecycle:**
