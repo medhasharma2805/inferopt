@@ -251,7 +251,7 @@ CI (`.github/workflows/ci.yml`) runs:
 - lint, format and tests without PyTorch;
 - YAML and dashboard validation;
 - a Docker build;
-- a container smoke test: health, 25 concurrent inferences, `/predict`, `/cost` and Prometheus metrics.
+- a container smoke test: health, 25 sequential inferences, `/predict`, `/cost` and Prometheus metrics.
 
 ## Reproducibility
 
