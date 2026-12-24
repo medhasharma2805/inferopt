@@ -1,26 +1,44 @@
 # InferOpt — Adaptive ML Inference Serving and Performance Optimization
 
-**A FastAPI inference server that batches requests dynamically and sheds load to keep latency inside an SLA. It is
-backed by measured benchmarks, a queueing simulator validated against the real server, and a cost model built on
-public cloud prices.**
+InferOpt is a FastAPI inference server that batches requests dynamically and uses an SLA-aware admission
+controller that aims to keep latency within a target under overload. It serves a small PyTorch Transformer encoder
+classifier (4 layers, d_model 256, 4 heads, sequence length 64) on CPU. Its results are backed by measured
+benchmarks, a queueing simulator checked against the real server, and a cost model built on public cloud prices.
 
-Every number below is labelled:
+**Headline result (MEASURED):** with 687 req/s offered against a measured server capacity of 558 req/s, the
+adaptive controller completed 515 req/s within a 100 ms SLA (p95 of served requests: 99.2 ms). It rejected 21.6 %
+of requests, close to the estimated floor of 18.8 % implied by the server's measured capacity. Under the same load,
+a fixed-batching baseline (batch 8, 5 ms wait) completed only 10.85 req/s within the SLA, with a p95 of 4.04 s. Two
+other baselines collapsed the same way, but their runs failed the load generator's send-lag validity gate, so they
+are reported as flagged rather than as equal evidence.
 
-- **MEASURED**: timed on real hardware (a laptop CPU);
+Every number in this README is labelled:
+
+- **MEASURED**: timed on one laptop (Intel i5-12500H, PyTorch CPU, 4 threads). In the real-server benchmarks the
+  server is pinned to the P-cores and the load generator to the E-cores, on the same machine;
 - **SIMULATED**: a discrete-event simulation driven by measured service times;
 - **ESTIMATED**: arithmetic on simulated capacity and public list prices.
 
-## Why this project
+## Overview
 
-Serving a model one request at a time wastes hardware; batching many requests together is faster per request but
-makes each one wait. Under heavy load, a server that accepts everything builds a queue until *every* request is
-late. InferOpt answers three engineering questions with measurements instead of assumptions:
+Serving a model one request at a time wastes hardware. Batching requests is cheaper per request but makes each one
+wait, and under overload a server that queues instead of refusing work lets latency grow until almost every request
+misses its deadline. InferOpt answers three engineering questions with measurements instead of assumptions:
 
-1. **How big should a batch be, and how long should the server wait to fill it?** Answered by profiling the model.
-2. **What happens when traffic exceeds capacity?** An adaptive admission controller rejects a small share of
-   requests early, so the rest stay inside the SLA.
-3. **How many machines would a given traffic level need, and what would they cost?** Answered by a simulator
-   calibrated against the real server, plus public cloud prices.
+1. **How big should a batch be, and how long should the server wait to fill it?** Profiling gives the
+   highest-throughput batch size: b = 24, both offline and inside the server. The adaptive policy adds no deliberate
+   wait; under load, batches fill on their own.
+2. **What happens when traffic exceeds capacity?** The adaptive controller predicts each request's latency from the
+   current queue and rejects it early (HTTP 503) if it is likely to miss the SLA, so that most admitted requests
+   meet it.
+3. **How many machines would a given traffic level need, and what would they cost?** A simulator driven by measured
+   service times sizes the fleet, and public cloud prices turn that into a monthly cost. Against the real server,
+   its client-side p95 latency error (MAPE) is 9.4 % across 12 runs at loads up to 70 % of offline-profiled
+   capacity, and 43.3 % across 8 runs above that, where it mostly underestimates. These are 20 pinned Poisson runs
+   across two fixed-batching policies.
+
+**Scope:** CPU only, one host and one small model. Absolute numbers are specific to this laptop and do not
+transfer to other hardware.
 
 ## Results at a glance
 
